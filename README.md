@@ -8,7 +8,7 @@ This package provides a high-level interface to easily initialize the sensor, co
 Install this package in your BlueScript project:
 
 ```bash
-bscript project install https://github.com/bluescript-lang/pkg-mpu6886.git
+bscript project install https://github.com/bluescript-lang/pkg-mpu6886-esp32.git
 ```
 
 ## Usage
