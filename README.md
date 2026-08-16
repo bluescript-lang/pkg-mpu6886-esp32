@@ -16,7 +16,6 @@ bscript project install https://github.com/bluescript-lang/pkg-mpu6886.git
 ### Basic: Read Acceleration and Gyroscope Data
 
 ```typescript
-import * as time from "time";
 import { I2CMasterBus, I2CPort } from "i2c";
 import { MPU6886, GyroRange, AccelRange } from "mpu6886";
 
@@ -44,7 +43,7 @@ while (true) {
     const gyro = imu.getGyroscope();
     const temp = imu.getTemperature();
 
-    if (accel !== null && gyro !== null) {
+    if (accel.x !== null && gyro.x !== null) {
         console.log("Accel (G)   X: " + accel.x + ", Y: " + accel.y + ", Z: " + accel.z);
         console.log("Gyro  (DPS) X: " + gyro.x + ", Y: " + gyro.y + ", Z: " + gyro.z);
         console.log("Temp  (C) " + temp);
@@ -87,13 +86,13 @@ Sets the full-scale measurement range of the accelerometer and updates the inter
 - **range**: An `AccelRange` enum value.
 - **Returns**: `true` on success, `false` on failure.
 
-#### `getAcceleration(): Vector3D | null`
+#### `getAcceleration(): Vector3D`
 Reads the current accelerometer data (X, Y, Z axes).
-- **Returns**: A `Vector3D` object representing acceleration in **G**, or `null` if the I2C read fails.
+- **Returns**: A `Vector3D` object representing acceleration in **G**, or property of x, y, z to `null` if the I2C read fails.
 
-#### `getGyroscope(): Vector3D | null`
+#### `getGyroscope(): Vector3D`
 Reads the current gyroscope data (X, Y, Z axes).
-- **Returns**: A `Vector3D` object representing angular velocity in **DPS** (degrees per second), or `null` if the I2C read fails.
+- **Returns**: A `Vector3D` object representing angular velocity in **DPS** (degrees per second), or property of x, y, z to `null` if the I2C read fails.
 
 #### `getTemperature(): float`
 Reads the internal temperature sensor.
@@ -109,10 +108,13 @@ Manually applies raw hardware offsets to the gyroscope axes.
 A simple data container used for returning 3-axis float readings.
 
 #### **Properties**
-- `x: float`
-- `y: float`
-- `z: float`
+- `x: any`
+- `y: any`
+- `z: any`
 
+### Class: `Vect3D` extended Vector3D
+
+A simple data container used for returning super class's property of x, y, z to `null` if the I2C read fails.
 
 ## Enums
 
